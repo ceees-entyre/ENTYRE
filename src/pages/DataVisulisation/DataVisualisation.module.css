@@ -1,0 +1,39 @@
+.navigationButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 140px;
+  margin: 0 4px;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #003c69;
+  font-family: 'FiraGO', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.navigationButton:hover {
+  background-color: rgb(0 60 105 / 5%);
+  color: #006087;
+}
+
+.navigationButton[aria-current='page'] {
+  background-color: #003c69;
+  color: #fff;
+  font-weight: 700;
+}
+
+.navigationButton[aria-current='page']:hover {
+  background-color: #006087;
+}
+
+.navigationButton:focus-visible {
+  outline: 2px solid #006087;
+  outline-offset: 2px;
+}

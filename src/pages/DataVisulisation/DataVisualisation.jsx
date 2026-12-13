@@ -4,6 +4,7 @@ import RadarChart from './subpages/comparePathways';
 import McdaTool from './subpages/mcdaTool';
 import McdaUserManual from './subpages/mcdaUserManual';
 import styles from '../../styles/App.module.css';
+import tabStyles from './DataVisualisation.module.css';
 
 const tabs = [
   { label: 'User Guide', key: 'manual', path: 'manual'},
@@ -59,52 +60,16 @@ export default function DataVisualisation() {
         boxShadow: '0 2px 8px rgba(0, 60, 105, 0.06)',
         border: '1px solid #D1D3D4'
       }}>
-        {tabs.map(({ label, key, icon }) => (
+        {tabs.map(({ label, key }) => (
           <button
             key={key}
             onClick={() => handleTabClick(key)}
             type="button"
-            style={{
-              background: currentTab === key ? '#003C69' : 'transparent', // UCC Crest Blue for active
-              color: currentTab === key ? '#ffffff' : '#003C69',
-              border: 'none',
-              borderRadius: '8px',
-              padding: '16px 24px',
-              margin: '0 4px',
-              fontFamily: "'FiraGO', sans-serif",
-              fontWeight: currentTab === key ? '700' : '500',
-              fontSize: '16px',
-              cursor: 'pointer',
-              transition: 'all 0.2s',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              position: 'relative',
-              minWidth: '140px',
-              justifyContent: 'center'
-            }}
-            onMouseEnter={(e) => {
-              if (currentTab !== key) {
-                e.target.style.background = 'rgba(0, 60, 105, 0.05)';
-                e.target.style.color = '#006087'; // UCC Lee Blue
-              } else {
-                e.target.style.background = '#006087'; // Darker blue on hover for active
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (currentTab !== key) {
-                e.target.style.background = 'transparent';
-                e.target.style.color = '#003C69';
-              } else {
-                e.target.style.background = '#003C69';
-                e.target.style.color = '#ffffff';
-              }
-            }}
-            aria-selected={currentTab === key}
+            className={tabStyles.navigationButton}
+            aria-current={currentTab === key ? 'page' : undefined}
             aria-label={`Switch to ${label} tab`}
           >
-            <span style={{ fontSize: '14px' }}>{icon}</span>
-            <span>{label}</span>
+            {label}
             {currentTab === key && (
               <span style={{
                 position: 'absolute',
