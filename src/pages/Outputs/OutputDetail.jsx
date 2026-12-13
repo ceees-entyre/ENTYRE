@@ -768,6 +768,12 @@ export default function OutputDetail() {
           </ReactMarkdown>
         </div>
 
+        {article.pdfUrl && (
+          <p>
+            <a href={article.pdfUrl} target="_blank" rel="noreferrer">Open PDF</a>
+          </p>
+        )}
+
         {/* Article Footer */}
         <footer style={styles.articleFooter}>
           <div style={styles.articleTags}>
