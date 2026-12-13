@@ -435,6 +435,68 @@ const injectStyles = () => {
         border-color: #FFB500 !important;
         background: #ffffff !important;
       }
+
+      .publication-pdf {
+        margin: 0 clamp(16px, 5vw, 48px) 40px;
+        overflow: hidden;
+        border: 1px solid #ccdce6;
+        border-radius: 12px;
+        background: #f0f5f8;
+      }
+
+      .publication-pdf-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding: 16px 20px;
+      }
+
+      .publication-pdf-title {
+        margin: 0;
+        color: #003c69;
+        font-size: 1.125rem;
+        font-weight: 650;
+      }
+
+      .publication-pdf-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        background: #003c69;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .publication-pdf-link:hover {
+        background: #006087;
+        color: #fff;
+      }
+
+      .publication-pdf-link:focus-visible {
+        outline: 3px solid #006087;
+        outline-offset: 3px;
+      }
+
+      .publication-pdf-frame {
+        display: block;
+        width: 100%;
+        height: clamp(380px, 75vh, 1000px);
+        border: 0;
+        border-top: 1px solid #ccdce6;
+        background: #fff;
+      }
+
+      @media print {
+        .publication-pdf-frame, .publication-pdf-link {
+          display: none;
+        }
+      }
       
       .related-card:hover {
         transform: translateY(-4px) !important;
@@ -769,9 +831,26 @@ export default function OutputDetail() {
         </div>
 
         {article.pdfUrl && (
-          <p>
-            <a href={article.pdfUrl} target="_blank" rel="noreferrer">Open PDF</a>
-          </p>
+          <section className="publication-pdf" aria-labelledby="publication-pdf-title">
+            <div className="publication-pdf-header">
+              <h2 id="publication-pdf-title" className="publication-pdf-title">PDF attachment</h2>
+              <a
+                className="publication-pdf-link"
+                href={article.pdfUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open PDF in a new tab"
+              >
+                Open PDF <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <iframe
+              className="publication-pdf-frame"
+              src={article.pdfUrl}
+              title={`PDF attachment: ${article.title}`}
+              loading="lazy"
+            />
+          </section>
         )}
 
         {/* Article Footer */}
