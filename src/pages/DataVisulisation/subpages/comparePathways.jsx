@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import * as XLSX from "xlsx";
+import styles from "./comparePathways.module.css";
 
 const API_BASE = "https://entyre-backend.onrender.com";
 
@@ -740,19 +741,10 @@ export default function ComparePathways() {
           {scenarioGroups.Global.map((id) => (
             <button
               key={id}
-              onClick={() => {
-                setScenarioId(id);
-              }}
+              type="button"
+              onClick={() => setScenarioId(id)}
               aria-pressed={scenarioId === id}
-              style={{
-                padding: "8px 18px",
-                borderRadius: 8,
-                border: "1px solid #bbb",
-                background: scenarioId === id ? "#eef3fb" : "#fff",
-                cursor: "pointer",
-                fontSize: 16,
-                fontWeight: scenarioId === id ? 600 : 400,
-              }}
+              className={styles.scenarioButton}
               title={SCENARIO_DESCRIPTIONS[id]}
             >
               {id.replace("_G", "")}
@@ -779,19 +771,10 @@ export default function ComparePathways() {
           {scenarioGroups.Local.map((id) => (
             <button
               key={id}
-              onClick={() => {
-                setScenarioId(id);
-              }}
+              type="button"
+              onClick={() => setScenarioId(id)}
               aria-pressed={scenarioId === id}
-              style={{
-                padding: "8px 18px",
-                borderRadius: 8,
-                border: "1px solid #bbb",
-                background: scenarioId === id ? "#eef3fb" : "#fff",
-                cursor: "pointer",
-                fontSize: 16,
-                fontWeight: scenarioId === id ? 600 : 400,
-              }}
+              className={styles.scenarioButton}
               title={SCENARIO_DESCRIPTIONS[id]}
             >
               {id.replace("_L", "")}

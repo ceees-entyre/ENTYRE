@@ -1,0 +1,31 @@
+.scenarioButton {
+  padding: 8px 18px;
+  border: 1px solid #8a9ba8;
+  border-radius: 8px;
+  background-color: #fff;
+  color: var(--ucc-crest-blue);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.scenarioButton:hover {
+  background-color: #eef3fb;
+}
+
+.scenarioButton[aria-pressed='true'] {
+  border-color: var(--ucc-crest-blue);
+  background-color: var(--ucc-crest-blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (forced-colors: active) {
+  .scenarioButton[aria-pressed='true'] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
